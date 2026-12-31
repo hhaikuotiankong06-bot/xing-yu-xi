@@ -5150,6 +5150,97 @@ body main #memPart #album :is(#photoList,.turnSheet) .photo:has(.capForm) img{ob
 #filmLine span{position:relative}
 #filmLine em{position:absolute;inset:0;will-change:transform}
 #filmLine em:after{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;rotate:45deg;background:#ffe3ad;box-shadow:0 0 10px #ffe299a3;border-radius:3px}
+
+/* 回忆书签和选幕 */
+#contents.finding #carryOn,#contents #carryOn[hidden],body main #stayHere[hidden],#replay #filmStops[hidden],#sceneRail[hidden]{display:none!important}
+#contents #carryOn,body main #memPart #stayHere{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;font:400 15px var(--book);text-align:left;background:var(--xGrain),#fffaf0;color:#163c70;min-width:0;border:1px solid #ac7e4e4d;border-radius:5px;padding:8px 11px 9px;min-height:56px;margin:10px auto 5px;width:100%;overflow:hidden;cursor:pointer;flex-shrink:0}
+#contents #carryOn{max-width:480px}
+body main #memPart #stayHere{max-width:1120px}
+.resumeRail i{display:block;width:34px;rotate:-10deg;color:#aa432b;flex:none}
+.resumeRail svg{width:100%;display:block}
+.resumeRail b{font-weight:400;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resumeRail small{font:12px var(--dateface,var(--ui));white-space:nowrap;color:#4a6280}
+.resumeRail span{margin-left:auto;white-space:nowrap;color:#a1432b}
+.resumeRail:after{position:absolute;content:"";left:0;bottom:0;width:var(--read);height:2px;background:#b95e40}
+body #viewer #playPrint{position:absolute;z-index:3;left:6px;top:0;display:inline-flex;align-items:center;gap:7px;padding:0 13px;min-height:42px;line-height:1;margin:0;background:#09295599;border:1px solid #fff4cc61;border-radius:24px;font:14px var(--book);color:#fff4da}
+#viewer #playPrint svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5}
+#replay #filmStops{backdrop-filter:none;background:#061938c9}
+#replay #filmStops .filmIndex{padding:0 clamp(14px,5vw,27px) max(10px,env(safe-area-inset-bottom));width:min(100%,635px);height:min(86%,880px);max-height:100%;border-radius:16px 16px 0 0;min-height:0;box-shadow:0 -10px 22px #03163744}
+#replay #filmStops .filmBar{gap:10px;padding:10px 0 4px}
+#replay #filmStops .filmBar h2{font-size:clamp(19px,5.6vw,24px);white-space:nowrap;letter-spacing:.04em;color:#173a64}
+#sceneCount{font:13px var(--ui);color:#7b5e49;white-space:nowrap}
+#replay #filmBack{margin-left:auto;color:#8d4029;font:14px var(--book);min-height:44px;white-space:nowrap}
+#sceneRail{display:flex;gap:5px;position:relative;overflow-x:auto;flex:none;background:var(--xGrain),#153b6a;border-radius:4px;color:#fff3df;scrollbar-width:thin;scrollbar-color:#527092 #153b6a;overscroll-behavior:contain;padding:2px 6px;align-items:center}
+#sceneRail button.guideTab{position:relative;font:400 15px var(--dateface,var(--ui));border-radius:0;min-width:44px;color:#e7edfb;flex:1}
+#sceneRail .guideTab:first-child{font:15px var(--book);flex-basis:56px}
+#sceneRail .guideTab[aria-pressed=true]{color:#ffe09a}
+#sceneRail .guideTab[aria-pressed=true]:after{content:"";width:62%;height:2px;position:absolute;bottom:3px;background:currentColor}
+#sceneRail .guideTab:before{content:"";height:4px;width:4px;position:absolute;left:-4px;top:20px;background:#fff2cf66;rotate:45deg}
+#sceneRail .guideTab:first-child:before{display:none}
+#sceneTools{display:flex;gap:10px;flex:none;align-items:center;border-bottom:1px solid #926f4960}
+#sceneFilters{display:flex;flex:none;gap:3px}
+#sceneFilters button.typeTab{font:14px var(--book);min-width:40px;padding:0 4px;color:#3c5576}
+#sceneFilters button[aria-pressed=true]{color:#ab4429;text-decoration:underline;text-underline-offset:6px}
+#filmStops input#sceneFind{box-sizing:border-box;min-height:40px;margin:4px 0;padding:3px 9px;flex:1;width:1%;min-width:0;background:#fffdf59c;color:#19395d;border:1px solid #15457045;border-radius:5px;font:16px var(--ui);letter-spacing:0}
+#filmStops input#sceneFind::placeholder{color:#58718d;font-size:13px}
+#replay #filmRows{min-height:0;overflow-x:hidden;scrollbar-width:thin}
+#filmRows .cueRow{gap:11px;min-height:68px;padding:6px 4px;color:#193b64;letter-spacing:0}
+#filmRows .cueRow[aria-current=true]{color:#923e25;background:#ebcea63d}
+#filmRows .cueRow small{font:13px var(--dateface,var(--ui));color:#90573a;min-width:1.5em}
+#filmRows .cueArt{display:grid;place-items:center;width:46px;height:46px;flex:none;rotate:-3deg;color:#ad4c32}
+#filmRows .cueArt img{height:100%;width:100%;background:#dedfd7;rotate:0}
+#filmRows .cueArt svg{height:40px;width:40px}
+#filmRows .leftGuest,#filmRows .rightGuest{background:var(--pairArt) 0 50% /201% auto no-repeat;border:2px solid #fff;border-radius:50%}
+#filmRows .rightGuest{background-position:100% 50%}
+#filmRows .cueMeta{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+#filmRows .cueMeta time{font:12px var(--ui);letter-spacing:.035em;width:100%;color:#785741}
+#filmRows .cueMeta b{font:400 16px/1.5 var(--book);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#filmRows .noScene{font:16px var(--book);margin:28px auto;text-align:center}
+#replay #filmStops button:focus-visible,#sceneFind:focus-visible{outline:2px solid #ab492b;outline-offset:-3px}
+#replay #filmStops #sceneRail button:focus-visible{outline-color:#ffce84}
+#replay.quietFilm .filmIndex{animation:none}
+#replay #filmStops{height:var(--deskHeight,100%);bottom:auto}
+#replay #filmStops.lowDesk .filmIndex{height:100%;max-height:100%;border-radius:0}
+#filmRows .cueArt{overflow:hidden;grid-template:100% / 100%;contain:layout paint}
+#filmRows .cueArt img{min-height:0;min-width:0;display:block;box-sizing:border-box;object-fit:cover}
+#filmRows .cueMeta time{overflow:hidden;text-overflow:ellipsis}
+#replay #filmStops .filmBar{position:relative;touch-action:none;cursor:grab;user-select:none}
+#replay #filmStops .filmBar:before{content:"";position:absolute;top:6px;left:50%;translate:-50% 0;border-radius:3px;width:36px;height:3px;background:#b4a791}
+#sceneRail .guideTab:first-child{position:sticky;left:0;z-index:2;background:#153b6a;box-shadow:-7px 0 0 #153b6a,5px 0 5px #153b6a}
+@media(max-height:480px){#replay #filmStops .filmBar:before{top:1px}}
+@media(max-height:490px){
+ #replay #filmStops .filmIndex{height:100%;max-height:100%;border-radius:0}
+ #replay #filmStops .filmBar{padding:0}
+ #replay #filmRows .cueRow{min-height:53px}
+ #filmRows .cueArt{width:38px;height:38px}
+}
+@media(max-width:355px){
+ #contents #carryOn,body main #memPart #stayHere{font-size:14px;gap:6px}
+ #sceneFilters button.typeTab{padding:0 3px;font-size:13px;min-width:34px}
+ #sceneTools{gap:5px}
+ #filmStops input#sceneFind{padding-inline:5px}
+}
+
+
+
+#terminus #gate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;row-gap:16px}
+#terminus #gate #pairPass{grid-column:1/-1}
+#terminus #gate :is(#keepPass,#printProof,#turnPass){display:flex;align-items:center;justify-content:center;min-width:0;margin:0;padding:0;font:400 clamp(12px,3.6vw,15px) var(--book);letter-spacing:0;white-space:nowrap}
+#terminus #gate #printProof{color:#ffdda1}
+#terminus #printProof{color:#ffe1a5;background:none;border:0;cursor:pointer;min-height:44px;padding:0 5px;margin:0 3px}
+#terminus #printProof[hidden],#ridePrint[hidden]{display:none!important}
+#terminus #gate:has(#printProof[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+body dialog#rideProof{background:#0d2752;color:#fff3ce;width:min(94vw,565px);max-width:96vw;max-height:96svh;max-height:96dvh;padding:48px 14px max(12px,env(safe-area-inset-bottom));border:1px solid #ad956386;border-radius:12px;text-align:center;overscroll-behavior:contain}
+#rideProof::backdrop{background:#081c39db}
+#rideProof #ridePrint{width:min(100%,47svh);display:block;margin:auto;box-shadow:0 8px 20px #04193780}
+#rideProof .close{top:4px;right:5px;color:#ffe8ae;background:none;border:none}
+#rideProof #proofHint{font:400 clamp(14px,3.8vw,18px)/1.55 var(--book);color:#ffe6ac;text-align:center;letter-spacing:.02em;margin:8px auto 12px}
+#rideProof #saveProof{background:#ffe3a5;color:#173965;font:16px var(--book);padding:0 21px;min-height:44px;border:none;border-radius:28px}
+#rideProof #saveProof:disabled{opacity:.45}
+@media(max-height:490px) and (orientation:landscape){
+ body dialog#rideProof[open]{padding:8px 14px;display:grid;grid-template-columns:50% 1fr;align-items:center;gap:10px}
+ #rideProof #ridePrint{width:min(100%,60svh)}
+}
 </style>
 </head>
 <body>
@@ -5344,7 +5435,7 @@ body main #memPart #album :is(#photoList,.turnSheet) .photo:has(.capForm) img{ob
        <div class="final-seconds" id="finalSeconds" hidden="" aria-live="polite" aria-atomic="true"></div>
       </div>
       <div id="yearSpark" hidden=""><canvas id="yearSky" width="1320" height="400"></canvas><h2>新年快乐</h2></div>
-      <div id="arrivalFrame" hidden=""><div class="lastPic"><img id="lastNegative" alt="两只猫钻进怀里，拍下了新年第一张合照"><span></span></div></div>
+      <div id="arrivalFrame" hidden=""><div class="lastPic"><img loading="lazy" id="lastNegative" alt="两只猫钻进怀里，拍下了新年第一张合照"><span></span></div></div>
       <p id="eveLine" aria-live="polite"></p>
       <div class="eveSouvenir" hidden="" id="souvenirBtns">
         <button id="remember"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4q1 0 1 2v11q0 2-2 2H4q-2 0-2-2V8Q2 6 3 6Z"></path><circle cx="12" cy="13" r="4"></circle></svg><span>保存零点纪念照</span></button>
@@ -5542,7 +5633,7 @@ body main #memPart #album :is(#photoList,.turnSheet) .photo:has(.capForm) img{ob
 <path class="givePlane" d="M165 51L201 26L189 57L180 49L201 26L177 46L177 59L182 52Z" stroke="#be583c" stroke-width="2"></path>
 <path d="M61 36Q15-1 7 25" fill="none" stroke-width="1.8" stroke-dasharray="2 5"></path></g></svg></button><button data-open="replay" class="inkLink"><svg viewBox="0 0 24 24"><path d="m7 4 12 8-12 8Z"></path></svg>放映</button></div>
  <div id="keeps" role="group" aria-label="时光手记分类"><button id="goNotes" aria-pressed="true" aria-controls="story">手记</button><button id="goPics" aria-pressed="false" aria-controls="album">合照簿</button></div>
- <div id="journalRail" role="group" aria-label="翻看这一年"><button id="toNotes" type="button">大事记</button><i aria-hidden="true"></i><button type="button" id="toPrints">照片墙</button></div>
+ <button id="stayHere" type="button" class="resumeRail" hidden><i aria-hidden="true"></i><b></b><small></small><span>接着看　›</span></button><div id="journalRail" role="group" aria-label="翻看这一年"><button id="toNotes" type="button">大事记</button><i aria-hidden="true"></i><button type="button" id="toPrints">照片墙</button></div>
  <div class="keepsakes jrLeaves"><section id="story" aria-label="大事记">
 <button class="inkGuest" type="button" id="marginBook" aria-label="请红书猫翻开手记" title="记一件大事">
 <svg viewBox="0 0 130 84" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -5709,9 +5800,9 @@ body main #memPart #album :is(#photoList,.turnSheet) .photo:has(.capForm) img{ob
     </span>
     <span class="fareStub"><em>00:00</em><span class="pawSeal"><svg viewBox="0 0 60 60"><ellipse cx="11" cy="25" rx="6" ry="8" transform="rotate(-26 11 25)"></ellipse><ellipse cx="24" cy="15" rx="6" ry="8"></ellipse><ellipse cx="39" cy="16" rx="6" ry="8"></ellipse><ellipse cx="50" cy="27" rx="6" ry="8" transform="rotate(23 50 27)"></ellipse><path d="M14 47Q11 41 20 33Q31 20 42 34T42 51Q31 47 23 51Q17 52 14 47"></path></svg></span><em>31 A / B</em></span>
    </span>
-   <span class="fareSide fareReverse"><img id="passPicture" alt="相互依偎的两个人，怀里抱着两只小猫"><span><b></b><i></i><em id="fareBackInk" aria-hidden="true"></em></span></span>
+   <span class="fareSide fareReverse"><img loading="lazy" id="passPicture" alt="相互依偎的两个人，怀里抱着两只小猫"><span><b></b><i></i><em id="fareBackInk" aria-hidden="true"></em></span></span>
   </button>
-  <button id="turnPass" type="button">翻到背面　↻</button><button id="keepPass" type="button">保存合照　↓</button>
+  <button id="turnPass" type="button">翻到背面　↻</button><button id="keepPass" type="button">保存合照　↓</button><button id="printProof" type="button" data-open="rideProof">双人票根　↗</button>
  </div>
 </div>
 
@@ -5762,7 +5853,7 @@ body main #memPart #album :is(#photoList,.turnSheet) .photo:has(.capForm) img{ob
  <div id="moonBed">
   <canvas id="moonLights" aria-hidden="true"></canvas>
   <div id="moonPrint">
-    <div class="moonMat"><img id="boatParty" alt="戴围巾的两个人带着红书猫和耳机猫，在月亮船上钓星星"></div>
+    <div class="moonMat"><img loading="lazy" id="boatParty" alt="戴围巾的两个人带着红书猫和耳机猫，在月亮船上钓星星"></div>
     <div id="moonNames"></div>
     <div id="moonVerse"></div>
     <div id="moonActions"><button id="moonAgain" type="button">再看一次</button><button id="moonKeep" type="button">保存画面 ↓</button><button id="moonBackTo" type="button">回到星图</button>
@@ -5775,17 +5866,17 @@ body main #memPart #album :is(#photoList,.turnSheet) .photo:has(.capForm) img{ob
  <div class="grip" aria-hidden="true"></div>
  <h2 id="bookName">目录 <i>Contents</i></h2>
  <button id="lookup" aria-label="查找内容和操作" aria-expanded="false" aria-controls="findBlock"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.9"></circle><path d="M16 16l5 5"></path></svg></button>
-<div id="findBlock" hidden=""><input placeholder="找章节、照片、烟花…" autocomplete="off" aria-label="查找章节或功能" id="findText" type="search"><div id="matches"></div></div><div id="indexList"></div>
+<div id="findBlock" hidden=""><input placeholder="找章节、照片、烟花…" autocomplete="off" aria-label="查找章节或功能" id="findText" type="search"><div id="matches"></div></div><button id="carryOn" type="button" class="resumeRail" hidden><i aria-hidden="true"></i><b></b><small></small><span>接着看　›</span></button><div id="indexList"></div>
  <button id="xGuests" type="button"><span class="xStack" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>四张星笺</span><span>翻一翻　↗</span></button>
  <div id="indexDuo"><button id="indexPost" data-open="stampBook"><span class="ticketPair" aria-hidden="true"></span><strong>雪夜邮局</strong><small>Winter Post</small><span class="postCount"></span></button>
  <button id="verseLink" data-open="verseBook"><svg viewBox="0 0 32 26" fill="none" aria-hidden="true"><path d="M2 21Q17 20 23 9M8 20Q7 12 23 5L30 2Q27 13 22 14H19L20 16Q16 20 8 20ZM2 24Q15 23 25 24"></path></svg>编辑文字</button></div>
  <div class="bookActions"><button data-open="settings">名字与纪念日</button><button data-open="skyDuo" id="menuDuo">双人烟花</button><button id="showSign">重看落款</button><button data-open="save">保存纪念页</button></div>
 </dialog>
 
-<img hidden="" id="guestPlate0" alt="" src="./xy-assets/ink-07-2d740c75.jpg">
-<img hidden="" id="guestPlate1" alt="" src="./xy-assets/ink-08-d410c8c3.jpg">
-<img hidden="" id="guestPlate2" alt="" src="./xy-assets/ink-09-05f9cd0b.jpg">
-<img hidden="" id="guestPlate3" alt="" src="./xy-assets/ink-10-236992a0.jpg">
+<img hidden="" loading="lazy" id="guestPlate0" alt="" src="./xy-assets/ink-07-2d740c75.jpg">
+<img hidden="" loading="lazy" id="guestPlate1" alt="" src="./xy-assets/ink-08-d410c8c3.jpg">
+<img hidden="" loading="lazy" id="guestPlate2" alt="" src="./xy-assets/ink-09-05f9cd0b.jpg">
+<img hidden="" loading="lazy" id="guestPlate3" alt="" src="./xy-assets/ink-10-236992a0.jpg">
 <dialog id="verseBook" aria-label="编辑文字">
  <div class="vTop"><div class="wGrip" aria-hidden="true"></div>
   <div class="vOver">Winter Notes</div>
@@ -5867,9 +5958,9 @@ body main #memPart #album :is(#photoList,.turnSheet) .photo:has(.capForm) img{ob
   <div id="starPlate" role="group" aria-label="拼出这页插画">
    <canvas id="gatherSky" width="1200" height="800" aria-hidden="true"></canvas>
    <img fetchpriority="low" class="picture" id="talePic0" alt="两只猫和戴围巾的两个人，坐上冒出爱心蒸汽的雪夜列车" src="./xy-assets/ink-11-47d73ac9.webp" decoding="sync">
-<img fetchpriority="low" class="picture" id="talePic1" alt="星河上，月亮载着四位旅客，红色小船跟在旁边" src="./xy-assets/ink-12-953eaf10.webp" decoding="sync">
-<img fetchpriority="low" class="picture" id="talePic2" alt="两个人依偎着看烟花，耳机猫悄悄举起红相机" src="./xy-assets/ink-13-5c300a80.webp" decoding="sync">
-<img fetchpriority="low" class="picture" id="talePic3" alt="两个人靠在一起，怀里抱着看书和听歌的小猫" src="./xy-assets/ink-14-26073343.webp" decoding="sync">
+<img fetchpriority="low" class="picture" loading="lazy" id="talePic1" alt="星河上，月亮载着四位旅客，红色小船跟在旁边" src="./xy-assets/ink-12-953eaf10.webp" decoding="sync">
+<img fetchpriority="low" class="picture" loading="lazy" id="talePic2" alt="两个人依偎着看烟花，耳机猫悄悄举起红相机" src="./xy-assets/ink-13-5c300a80.webp" decoding="sync">
+<img fetchpriority="low" class="picture" loading="lazy" id="talePic3" alt="两个人靠在一起，怀里抱着看书和听歌的小猫" src="./xy-assets/ink-14-26073343.webp" decoding="sync">
    <div id="trainScene" class="taleScene">
     <button class="fare" data-seat="0" aria-label="检第一张票"></button>
     <button class="fare" data-seat="1" aria-label="检第二张票"></button>
@@ -5945,6 +6036,10 @@ body main #memPart #album :is(#photoList,.turnSheet) .photo:has(.capForm) img{ob
  <p id="duoPrompt" role="status">一人点一颗星，等它们在夜空相遇。</p>
  <div class="twins"><svg class="bridge" viewBox="0 0 200 60" aria-hidden="true" preserveAspectRatio="none"><path d="M0 28Q52 2 100 30"></path><path d="M200 28Q148 2 100 30"></path><path d="M100 38C76 26 95 15 100 25C106 15 122 26 100 38Z"></path></svg><button><i>✧</i><span data-name-a=""></span></button><button><i>✧</i><span data-name-b=""></span></button></div>
 </dialog>
+<dialog id="rideProof" aria-label="雪夜列车双人票根">
+ <canvas id="ridePrint" width="1" height="1" aria-label="专属双人票根与十枚回忆邮戳" hidden></canvas>
+ <div><p id="proofHint" role="status"></p><button type="button" id="saveProof" disabled>保存票根　↓</button></div>
+</dialog>
 <dialog id="replay" aria-label="雪夜放映室">
  <div class="filmTop"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24l3-4h14l3 4M11 22l-4 7m14-7 4 7M6 25h20M7 16V9q0-6 9-6t9 6v7q0 4-4 4H11q-4 0-4-4ZM7 12h18M16 4v8"></path><circle cx="11" cy="16" r="1"></circle><circle cx="21" cy="16" r="1"></circle></svg><span id="filmLabel">雪夜放映室</span><button id="keepRolling" type="button" aria-pressed="false" aria-label="自动连映接下来的照片卷" title="自动连映接下来的照片卷" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 12 12 3 18.5ZM12 5.5 21 12 12 18.5Z"/></svg>连映</button><span id="place"></span><span id="filmTrack" aria-hidden="true" hidden></span></div>
  <div id="filmStars" aria-hidden="true"></div>
@@ -5967,7 +6062,10 @@ body main #memPart #album :is(#photoList,.turnSheet) .photo:has(.capForm) img{ob
    <button id="filmEnd" aria-label="跳至零点前的最后一幕"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6l4 2"></path></svg>零点</button>
   </div>
  </div>
- <div id="filmStops" hidden=""><div class="filmIndex"><div class="filmBar"><h2>沿途的回忆</h2><button id="filmBack">收起 ↓</button></div><div id="filmRows"></div></div></div>
+ <div id="filmStops" hidden=""><div class="filmIndex"><div class="filmBar"><h2>沿途的回忆</h2><span id="sceneCount" aria-live="polite"></span><button id="filmBack">收起 ↓</button></div>
+ <div id="sceneRail" role="group" aria-label="切换全年或单卷放映"></div>
+ <div id="sceneTools"><div id="sceneFilters" role="group" aria-label="回忆类型"></div><input type="search" id="sceneFind" aria-label="按日期、卷名或文字找回忆" placeholder="日期或关键词" autocomplete="off" enterkeyhint="search"></div>
+ <div id="filmRows"></div></div></div>
 </dialog>
 
 <dialog id="postcard" aria-label="制作明信片或手机壁纸" class="nocturne">
@@ -6043,6 +6141,7 @@ body main #memPart #album :is(#photoList,.turnSheet) .photo:has(.capForm) img{ob
   <button class="btn-pink" id="btnDownload">下载纪念页</button>
 </dialog>
 <dialog id="viewer" aria-label="翻看照片">
+ <button id="playPrint" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5v13L15 9Z"/></svg>从这张放映</button>
  <div class="foldStage">
   <div class="foldSheet">
    <div class="foldFront">
@@ -6053,7 +6152,7 @@ body main #memPart #album :is(#photoList,.turnSheet) .photo:has(.capForm) img{ob
    <div id="foldVerso" inert="">
     <div class="versoTop"><span id="versoDate"></span><svg viewBox="0 0 68 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 26Q31 23 28 8Q23 1 18 8T42 15" stroke-dasharray="1 4"></path><path d="M39 13L65 2 54 23 49 16 45 21 46 14Z" fill="#ed9879"></path><path d="M46 14L65 2 49 16"></path></svg></div>
     <div id="versoText" tabindex="0"></div>
-    <img id="versoArt" alt="小星和小希依偎看烟花，耳机猫按下了相机快门">
+    <img loading="lazy" id="versoArt" alt="小星和小希依偎看烟花，耳机猫按下了相机快门">
     <div id="duetSign"></div>
    </div>
   </div>
@@ -8253,6 +8352,7 @@ function initFireworks(canvas) {
     const punches=()=>Array.from({length:Math.min(total(),negatives.length)},(_,n)=>n).filter(n=>seen&(1<<n));
     function syncMarks(){
       const map=$('printStops'),stubs=$('returnStrip'),n=Math.min(total(),negatives.length);
+      $('printProof').hidden=!n;
       map.hidden=n<2;
       if(map.children.length!==n){
         map.replaceChildren();
@@ -8428,6 +8528,7 @@ function initFireworks(canvas) {
   })();
 
   function renderPhotos() {
+    queueMicrotask(()=>cabinReel.refreshMark());
     leaves.linkDates();
     $("snapEmpty").hidden=!!photos.length;
     $("printRange").hidden=!photos.length;
@@ -8751,6 +8852,7 @@ function initFireworks(canvas) {
     return typeof url==='string'&&/^data:image\/(?:png|jpe?g|webp|avif|heic|heif|gif);base64,/i.test(url)?url:''
   }
   function mScene(){
+    boat.loading='eager';
     const url=mSource(extras.moonPortrait);
     const line=phrase('dreamLine');
     $('moonVerse').textContent=line;
@@ -9290,7 +9392,10 @@ function initFireworks(canvas) {
     $('moonBack').hidden=true;
     document.querySelectorAll('dialog[open]').forEach(d=>d.close());
     if(id==='letter') readLetter();
-    if(id==='contents')refreshBook();
+    if(id==='contents'){for(let n=0;n<4;n++)callGuest(n);refreshBook();cabinReel.refreshMark()}
+    if(id==='gather')for(const im of document.querySelectorAll('#gather .picture'))im.loading='eager';
+    if(id==='viewer')$('versoArt').loading='eager';
+    if(id==='journey')callGuest(0)
     if(id==='letter')$('letter').classList.remove('writingNow');
     if(id==='settings'){ $('movePets').checked=motionOn;
       $('newWords').value=extras.greeting||'过来，让我抱一下。';$('setNameA').value=settings.nameA;$('setNameB').value=settings.nameB;
@@ -9309,6 +9414,7 @@ function initFireworks(canvas) {
     if(id==='pane')initPane();
     $(id).showModal(); $(id).scrollTop=0;
     if(id==='replay')cabinReel.open();
+    if(id==='rideProof')souvenirStrip.show();
     if(id==='gather')family.open();
     if(id==='verseBook')showPage();
     if(id==='letter')turnLetter(0);
@@ -9384,7 +9490,7 @@ function initFireworks(canvas) {
     const page='<!doctype html>\n'+baseMarkup.outerHTML.replace('<script type="application/json" id="memories">{}</scr'+'ipt>',()=>'<script type="application/json" id="memories">'+data+'</scr'+'ipt>');
     const html=await makePortable(page,(done,total)=>{button.textContent='正在整理 '+done+' / '+total});
     const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
-    const a=document.createElement('a');a.href=url;a.download='星与希·雪夜胶卷·双人纪念页-'+dateNow()+'.html';
+    const a=document.createElement('a');a.href=url;a.download='星与希·雪夜回程·双人纪念页-'+dateNow()+'.html';
     document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),30000);$('save').close()
     }catch(error){
@@ -10139,6 +10245,7 @@ function initFireworks(canvas) {
     else if(test)rehearse.focus({preventScroll:true});
   }
   function beginEve(demo,end,year){
+    $('lastNegative').loading='eager';
     abortPull();stopTurning();finishIntro();endSky(false);quietPets();closeMenus();
     if(ceremony)returnToNight();
     stopMoments();
@@ -10545,7 +10652,8 @@ function initFireworks(canvas) {
       shots=[];const days=new Map();
       const group=key=>{if(!days.has(key))days.set(key,{events:[],pictures:[]});return days.get(key)};
       milestones.forEach(m=>group(m.date||'').events.push(m));
-      photos.slice().reverse().forEach(p=>group(p.date||'').pictures.push(p));
+      const rolls=new Map();
+      for(let i=photos.length-1;i>=0;i--){const p=photos[i];rolls.set(p,Math.floor(i/6));group(p.date||'').pictures.push(p)}
       const add=(kind,date,title,text,other={})=>{
         const parts=pagesOf(text);
         parts.forEach((copy,i)=>{
@@ -10574,7 +10682,7 @@ function initFireworks(canvas) {
         for(const [i,p] of pictures.entries()){
           const caption=p.caption||'';
           const title=events[0]?.title||'';
-          add('photo',date,title,caption===title?'':caption,{roll:Math.floor(photos.indexOf(p)/6),url:p.url,who:nameOf(p.side),num:i+1,total:pictures.length})
+          add('photo',date,title,caption===title?'':caption,{roll:rolls.get(p),url:p.url,who:nameOf(p.side),num:i+1,total:pictures.length})
         }
       }
       if(!days.size){
@@ -10968,10 +11076,10 @@ function initFireworks(canvas) {
       const prime=()=>{
         if(hold!==stamp||!box.open||drag)return;
         warmFrames=[shots[at+1],shots[at-1]].filter(frame=>frame?.url).map(frame=>{
-          const img=new Image();img.decoding='async';img.src=frame.url;img.decode().catch(()=>{});return img
+          const img=new Image();img.fetchPriority='low';img.decoding='async';img.src=frame.url;img.decode().catch(()=>{});return img
         })
       };
-      if(!drag)prime()
+      if(!drag&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType||''))prime()
     }
     function clock(){
       if(!shots.length)return;
@@ -11013,6 +11121,7 @@ function initFireworks(canvas) {
       last=t;if(rolling&&!drag&&!touch&&!peek){
         elapsed+=Math.min(140,dt);
         if(elapsed>=(at===end()?4400:shots[at].duration)){
+          if(visual.lastElementChild?.querySelector('img.inTransit')){state(false);return}
           if(atSplice())switchReel(1,true);else go(at+1,true);
           return
         }
@@ -11022,7 +11131,7 @@ function initFireworks(canvas) {
     }
     function go(index,on=false,portion=0,instant=false){
       const before=at;at=Math.max(0,Math.min(end(),index));elapsed=portion*shots[at].duration;
-      if(at!==before||instant)render(instant?0:Math.sign(at-before));
+      if(at!==before||instant){render(instant?0:Math.sign(at-before));rememberScene()}
       seek.setAttribute('aria-valuetext','第 '+(at+1)+' 幕，共 '+shots.length+' 幕');
       progress(0,instant||drag||quiet());state(on)
     }
@@ -11033,27 +11142,203 @@ function initFireworks(canvas) {
     }
     seek.onpointerdown=()=>{drag=true;resume=rolling;state(false)};
     seek.oninput=scrub;
-    function release(){if(!drag)return;drag=false;if(shots[at]?.roll!=null)sleeve.watch(shots[at].roll);setKeys();state(resume)}
+    function release(){if(!drag)return;drag=false;if(shots[at]?.roll!=null)sleeve.watch(shots[at].roll);rememberScene();setKeys();state(resume)}
     seek.onchange=release;seek.onpointerup=release;seek.onpointercancel=release;seek.onblur=release;
     play.onclick=toggle;prev.onclick=()=>advance(-1);next.onclick=()=>advance(1);$('filmEnd').onclick=()=>go(end());
-    function indexPage(open,back=true){
-      run.disabled=open;peek=open;stops.hidden=!open;list.setAttribute('aria-expanded',String(open));
-      for(const el of [deck,$('filmFoot'),carriage,box.querySelector('.close')])el.inert=open;
-      if(!open){if(back)list.focus({preventScroll:true});return}
-      state(false);rows.replaceChildren();
-      shots.forEach((s,i)=>{
-        const b=create('button');b.type='button';
-        b.append(create('time','',s.date?.replaceAll('-','.')||pad(i+1)));
-        if(s.url){const pic=new Image();pic.alt='';pic.loading='lazy';pic.src=s.url;b.append(pic)}
-        const line=s.kind==='photo'?(s.copy||s.title||s.who+' 的照片'):s.kind==='letter'?s.copy:s.title;
-        b.append(create('span','',line+s.part+(s.total>1?' · '+s.num:'')));
-        if(i===at)b.setAttribute('aria-current','true');
-        b.onclick=()=>{indexPage(false);go(i)};rows.append(b)
-      });
-      rows.children[at].focus({preventScroll:true});rows.children[at].scrollIntoView({block:'center',behavior:'instant'})
+    // Move the drawer as a single layer. Only its handle can commit a dismissal.
+    const panel=stops.querySelector('.filmIndex'),handle=panel.querySelector('.filmBar');
+    let pull=null,slideOut=null,drawFrame=0;
+    function restPanel(){
+      cancelAnimationFrame(drawFrame);drawFrame=0;pull=null;
+      slideOut?.cancel();slideOut=null;panel.style.transform='';panel.style.opacity='';
+      stops.style.removeProperty('--deskHeight')
     }
-    list.onclick=()=>indexPage(true);$('filmBack').onclick=()=>indexPage(false);
-    stops.onclick=e=>{if(e.target===stops)indexPage(false)};
+    function fitIndex(){
+      if(!peek)return;
+      const vp=window.visualViewport;
+      if(!vp||vp.scale>1.01)return;
+      const host=box.getBoundingClientRect();
+      const h=Math.max(120,Math.min(host.height,vp.height+vp.offsetTop-host.top));
+      stops.style.setProperty('--deskHeight',h+'px');
+      stops.classList.toggle('lowDesk',h<455)
+    }
+    window.visualViewport?.addEventListener('resize',fitIndex);
+    window.visualViewport?.addEventListener('scroll',fitIndex);
+    handle.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0||e.target.closest('button')||slideOut||quiet())return;
+      pull={id:e.pointerId,y:e.clientY,h:panel.clientHeight,prev:e.clientY,when:e.timeStamp,speed:0,offset:0};
+      handle.setPointerCapture(e.pointerId)
+    };
+    handle.onpointermove=e=>{
+      const p=pull;if(!p||p.id!==e.pointerId)return;
+      const elapsed=e.timeStamp-p.when;
+      p.offset=Math.max(0,Math.min(p.h,e.clientY-p.y));
+      if(elapsed>4){p.speed=(e.clientY-p.prev)/elapsed;p.prev=e.clientY;p.when=e.timeStamp}
+      if(!drawFrame)drawFrame=requestAnimationFrame(()=>{
+        drawFrame=0;if(p===pull)panel.style.transform='translate3d(0,'+p.offset+'px,0)'
+      })
+    };
+    function lower(completed,from=0){
+      if(slideOut||!peek)return;
+      if(quiet())return indexPage(false);
+      const height=panel.clientHeight;
+      const a=slideOut=panel.animate([{transform:'translateY('+from+'px)'},{transform:'translateY('+(completed?height:0)+'px)'}],{duration:completed?218:270,easing:completed?'cubic-bezier(.35,0,.7,.5)':'cubic-bezier(.2,.75,.18,1)',fill:'both'});
+      a.onfinish=()=>{
+        if(slideOut!==a)return;
+        if(completed)indexPage(false);else{restPanel();fitIndex()}
+      }
+    }
+    function lift(e){
+      const p=pull;if(!p||e.pointerId!==p.id)return;
+      pull=null;cancelAnimationFrame(drawFrame);drawFrame=0;
+      const quick=e.timeStamp-p.when<95&&p.speed>.5&&p.offset>39;
+      lower(e.type==='pointerup'&&(quick||p.offset>p.h*.29),p.offset)
+    }
+    handle.onpointerup=lift;handle.onpointercancel=lift;handle.onlostpointercapture=lift;
+    const pauseOnTab=e=>{if(box.open&&rolling&&e.key==='Tab')state(false)};
+    box.addEventListener('keydown',pauseOnTab);
+    // Keyboard and switch users can operate each control without an advancing frame.
+    const cleanTerm=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s.年月日/-]/g,'');
+
+
+    // The tab keeps a numerical position, never image bytes or the words on the card.
+    const memoryKey='carriage:2:'+location.pathname;
+    const resumeButtons=[$('stayHere'),$('carryOn')];
+    let cue=null,bookmark=null,observer=null,filter='all',pausedForIndex=false;
+    const rail=$('sceneRail'),query=$('sceneFind'),groups=$('sceneFilters');
+    function valid(p){
+      return p&&p.size===photos.length&&p.events===milestones.length&&Number.isInteger(p.roll)&&p.roll>=-1&&
+        (p.roll===-1||p.roll<sleeve.total())&&Number.isInteger(p.at)&&p.at>0&&p.at<p.count&&p.count<10000
+    }
+    function labelMark(){
+      const show=valid(bookmark);
+      for(const button of resumeButtons){
+        button.hidden=!show;
+        if(!show)continue;
+        const {roll,at,count}=bookmark;
+        button.querySelector('b').textContent=roll<0?'全年回忆':'第 '+pad(roll+1)+' 卷 · '+reelCopy(roll,0);
+        button.querySelector('small').textContent=pad(at+1)+' / '+pad(count);
+        button.querySelector('i').innerHTML=roll<0?reelSeal(5):reelSeal(roll);
+        button.style.setProperty('--read',((at+1)/count*100).toFixed(1)+'%')
+      }
+    }
+    try{bookmark=JSON.parse(sessionStorage.getItem(memoryKey))}catch{}
+    labelMark();
+    function rememberScene(){
+      if(!shots.length||at<1||drag)return;
+      const roll=shots[0].roll??-1;
+      bookmark={size:photos.length,events:milestones.length,roll,at,count:shots.length};
+      try{sessionStorage.setItem(memoryKey,JSON.stringify(bookmark))}catch{}
+      labelMark()
+    }
+    function project(roll,index,fromPhoto=false){
+      if(ceremony)return;
+      if(roll>=0)sleeve.prime(roll);
+      cue={index,fromPhoto};showDialog('replay')
+    }
+    resumeButtons.forEach(b=>b.onclick=()=>{if(valid(bookmark))project(bookmark.roll,bookmark.at);else labelMark()});
+    $('playPrint').onclick=()=>{
+      if(!photos[photoIndex])return;
+      project(Math.floor(photoIndex/6),photoIndex%6+1,true)
+    };
+    function stopThumbs(){observer?.disconnect();observer=null}
+    function listShots(focus=false){
+      stopThumbs();rows.replaceChildren();
+      const term=cleanTerm(query.value);
+      let selected=null,count=0;
+      const thumbnails=[],fragment=document.createDocumentFragment();
+      shots.forEach((s,i)=>{
+        if(filter!=='all'&&s.kind!==filter)return;
+        const line=s.kind==='photo'?(s.copy||s.title||s.who+' 的照片'):s.kind==='letter'?s.copy:s.title;
+        const reel=s.roll!=null?reelCopy(s.roll,0):'';
+        const details=cleanTerm([s.date,s.copy,s.title,s.who,line,reel,pad(i+1),s.kind==='photo'?'照片':'',s.kind==='entry'?'大事记':''].join(' '));
+        if(term&&!details.includes(term))return;
+        count++;
+        const b=create('button','cueRow');b.type='button';
+        const icon=create('i','cueArt');
+        if(s.url){
+          const pic=new Image();pic.alt='';pic.decoding='async';
+          icon.append(pic);thumbnails.push([pic,s.url])
+        }else if(s.roll!=null)icon.innerHTML=reelSeal(s.roll);
+        else if(s.kind==='entry')icon.classList.add(s.leaf%2?'leftGuest':'rightGuest');
+        else icon.innerHTML=reelSeal(s.kind==='end'?9:0);
+        const meta=create('span','cueMeta');
+        const tag=s.kind==='photo'?'照片':s.kind==='entry'?'大事记':s.kind==='open'?'片头':s.kind==='end'?'片尾':'车窗';
+        meta.append(create('time','',tag+(s.date?'　'+s.date.replaceAll('-',' . '):reel?'　'+reel:'')),create('b','',line+s.part));
+        b.append(create('small','',pad(i+1)),icon,meta);
+        if(i===at){b.setAttribute('aria-current','true');selected=b}
+        b.onclick=()=>{indexPage(false,true,false);go(i)};
+        fragment.append(b)
+      });
+      if(!count)fragment.append(create('p','noScene','没有找到，换个日期或词试试。'));
+      rows.append(fragment);$('sceneCount').textContent=count+' 幕';
+      rows.scrollTop=0;
+      if(focus&&selected){
+        selected.focus({preventScroll:true});
+        rows.scrollTop=Math.max(0,selected.getBoundingClientRect().top-rows.getBoundingClientRect().top-(rows.clientHeight-selected.offsetHeight)*.5)
+      }
+      if('IntersectionObserver' in window){
+        const pending=new Map(thumbnails);
+        observer=new IntersectionObserver((entries,watcher)=>{
+          if(observer!==watcher)return;
+          for(const v of entries)if(v.isIntersecting){
+            watcher.unobserve(v.target);v.target.src=pending.get(v.target);pending.delete(v.target)
+          }
+        },{root:rows,rootMargin:'85px'});
+        thumbnails.forEach(([pic])=>observer.observe(pic))
+      }else thumbnails.forEach(([pic,url])=>{pic.loading='lazy';pic.src=url})
+    }
+    function populateIndex(){
+      query.value='';filter='all';rail.replaceChildren();groups.replaceChildren();
+      const active=shots[0]?.roll;
+      const addStop=(n,label)=>{
+        const b=create('button','guideTab');b.type='button';
+        b.append(document.createTextNode(label));
+        b.setAttribute('aria-pressed',String(n===(active??-1)));
+        if(n>=0)b.title=reelCopy(n,0);
+        b.onclick=()=>{
+          if(n===(active??-1))return;
+          indexPage(false,true,false);
+          if(n>=0)sleeve.prime(n);
+          compose();at=-1;journey=0;go(0,false,0,true)
+        };
+        rail.append(b)
+      };
+      addStop(-1,'全年');
+      for(let i=0;i<sleeve.total();i++)addStop(i,pad(i+1));
+      rail.hidden=sleeve.total()===0;
+      const current=rail.querySelector('[aria-pressed=true]');
+      if(current)rail.scrollLeft=Math.max(0,current.offsetLeft-rail.clientWidth/2+current.offsetWidth/2);
+      for(const [key,label] of [['all','全部'],['entry','大事记'],['photo','照片']]){
+        if(key!=='all'&&!shots.some(s=>s.kind===key))continue;
+        const btn=create('button','typeTab',label);btn.type='button';btn.setAttribute('aria-pressed',String(key===filter));
+        btn.onclick=()=>{
+          filter=key;
+          for(const node of groups.children)node.setAttribute('aria-pressed',String(node===btn));
+          listShots()
+        };groups.append(btn)
+      }
+      listShots(true)
+    }
+    let findJob=0;
+    query.oninput=()=>{
+      cancelAnimationFrame(findJob);
+      findJob=requestAnimationFrame(()=>{if(peek)listShots()})
+    };
+    query.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();query.blur();rows.querySelector('button')?.focus()}};
+    function indexPage(open,back=true,resumePlay=true){
+      restPanel();run.disabled=open;peek=open;stops.hidden=!open;list.setAttribute('aria-expanded',String(open));
+      for(const el of [deck,$('filmFoot'),carriage,box.querySelector('.close')])el.inert=open;
+      if(!open){
+        stopThumbs();rows.replaceChildren();
+        if(back){list.focus({preventScroll:true});if(resumePlay&&pausedForIndex)state(true)}
+        pausedForIndex=false;return
+      }
+      pausedForIndex=rolling;state(false);fitIndex();populateIndex()
+    }
+
+    list.onclick=()=>indexPage(true);$('filmBack').onclick=()=>lower(true);
+    stops.onclick=e=>{if(e.target===stops)lower(true)};
     box.addEventListener('cancel',e=>{if(peek){e.preventDefault();indexPage(false)}});
     box.onkeydown=e=>{
       if(peek||e.target===seek||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -11133,9 +11418,10 @@ function initFireworks(canvas) {
       continuous=false;
       if(!scenery)layout();
       compose();start();visual.replaceChildren();
-      const first=moonBoard?shots.findIndex(s=>s.kind==='moonshot'):0;
+      const requested=cue;cue=null;
+      const first=moonBoard?shots.findIndex(s=>s.kind==='moonshot'):requested?.index??0;
       box.classList.toggle('fromDream',!!moonBoard);
-      go(Math.max(0,first),!quiet(),0,true);moonBoard=false
+      go(Math.max(0,first),!quiet()&&(!requested||requested.fromPhoto),0,true);moonBoard=false
     }
     function restore(){start();go(at,false,elapsed/shots[at].duration,true);requestAnimationFrame(schedule)}
     box.addEventListener('close',()=>{
@@ -11149,8 +11435,92 @@ function initFireworks(canvas) {
       box.classList.toggle('quietFilm',quiet());
       if(event.matches){clearTrail();clearSplice();clearGlimpse();state(false)}
     });
-    return {open,restore}
+    return {open,restore,refreshMark:labelMark}
   })();
+
+  // The paper souvenir uses the site's own illustration and the current tab's ten punches.
+  const souvenirStrip=(()=>{
+    const dialog=$('rideProof'),paper=$('ridePrint'),download=$('saveProof'),note=$('proofHint');
+    let job=0;
+    async function show(){
+      const token=++job,art=$('lastNegative');
+      note.textContent='正在印票…';paper.hidden=true;download.disabled=true;
+      art.loading='eager';
+      const slots=Math.min(sleeve.total(),negatives.length),lit=sleeve.punches();
+      const person=settings.nameA+'  &  '+settings.nameB;
+      const now=new Date(),year=now.getFullYear()+(now.getMonth()===0&&now.getDate()===1?0:1);
+      const labels=Array.from({length:slots},(_,n)=>reelCopy(n,0));
+      try{
+        await Promise.all([readyForPrint(person+labels.join('')+'星与希雪夜列车双人票根'),art.decode()]);
+        if(token!==job||!dialog.open)return;
+        const c=paper.getContext('2d'),W=paper.width=1200,H=paper.height=1740;
+        const cream='#fff6df',blue='#122f5d',red='#a23d29',gold='#fbd795';
+        function text(v,x,y,size,color=blue,font='book',max=980,align='center'){
+          c.fillStyle=color;c.font='400 '+size+'px '+postFont(font);c.textAlign=align;c.fillText(v,x,y,max)
+        }
+        function line(x,y,x2,y2,color,width=2,dash=[]){
+          c.save();c.beginPath();c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);
+          c.moveTo(x,y);c.lineTo(x2,y2);c.stroke();c.restore()
+        }
+        function star(x,y,a,col){
+          c.save();c.translate(x,y);c.scale(a,a);c.fillStyle=col;c.fill(sparklePath);c.restore()
+        }
+        c.fillStyle=blue;c.fillRect(0,0,W,H);
+        c.fillStyle=cream;c.fillRect(49,49,W-98,H-98);
+        for(let i=0;i<37;i++){
+          const y=58+i*45;
+          for(const x of [49,W-49]){c.beginPath();c.arc(x,y,11,0,Math.PI*2);c.fillStyle=blue;c.fill()}
+        }
+        c.strokeStyle='#395a83';c.lineWidth=2;c.strokeRect(79,78,1042,1584);
+        c.strokeStyle='#b9925a';c.lineWidth=1.5;c.strokeRect(88,87,1024,1566);
+        text('N I G H T   E X P R E S S',130,153,26,red,'dateface',500,'left');
+        text((year-1)+'  —  '+year,1070,153,30,red,'dateface',340,'right');
+        star(600,141,1.5,red);line(128,184,1072,184,'#ba9674');
+        text('星  与  希',600,292,87);
+        text('12 . 31',136,277,37,blue,'dateface',164,'left');
+        text('01 . 01',1064,277,37,blue,'dateface',164,'right');
+        c.save();c.globalCompositeOperation='multiply';
+        c.drawImage(art,118,333,964,643);c.restore();
+        c.save();c.translate(990,930);c.rotate(-.17);
+        c.fillStyle=red;c.beginPath();c.arc(0,0,82,0,Math.PI*2);c.fill();
+        c.strokeStyle=cream;c.lineWidth=2;c.beginPath();c.arc(0,0,75,0,Math.PI*2);c.stroke();
+        text('00:00',0,10,34,cream,'dateface',116);
+        star(0,-35,1.3,gold);star(0,40,1.1,gold);c.restore();
+        text(person,600,1070,61,blue,'book',894);
+        line(84,1129,1116,1129,'#b99472',3,[10,12]);
+        for(const x of [50,1150]){c.beginPath();c.arc(x,1129,54,0,Math.PI*2);c.fillStyle=blue;c.fill()}
+        c.lineCap='round';c.lineJoin='round';
+        for(let i=0;i<slots;i++){
+          const x=204+198*(i%5),y=1247+198*Math.floor(i/5),on=lit.includes(i);
+          c.save();c.translate(x,y);c.rotate((i%2?1:-1)*.096);c.scale(2.63,2.63);c.translate(-24,-24);
+          c.strokeStyle=on?red:'#58728d';c.lineWidth=1.64;
+          c.stroke(new Path2D(etching(i)));
+          c.beginPath();c.arc(24,24,22.5,0,Math.PI*2);c.stroke();
+          c.setLineDash([.45,2.6]);c.lineWidth=1.08;c.beginPath();c.arc(24,24,19.8,0,Math.PI*2);c.stroke();
+          c.restore();
+          text(labels[i],x,y+101,27,on?red:blue,'book',176);
+          if(on)star(x+60,y-53,1.25,red)
+        }
+        line(132,1580,1068,1580,'#b99472');
+        text('双 人 票 根',140,1631,27,red,'book',246,'left');
+        text('✦   '+pad(lit.length)+'  /  '+pad(slots)+'   ✦',600,1631,27,blue,'dateface',288);
+        text('31 A    +    31 B',1060,1631,26,red,'dateface',285,'right');
+        paper.hidden=false;download.disabled=false;
+        note.textContent=lit.length===slots?'所有的车窗都亮了。':'放映过的回忆，会盖上朱红色的印。';
+        if(canMove())paper.animate([{opacity:.25,transform:'translateY(13px) rotate(-1deg)'},{opacity:1,transform:'none'}],{duration:480,easing:'ease-out'})
+      }catch{if(token===job)note.textContent='插画没能载入，请重新打开票根。'}
+    }
+    download.onclick=()=>{
+      paper.toBlob(blob=>{
+        if(!blob){note.textContent='保存失败，请重试。';return}
+        const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='星与希·雪夜列车双人票根.png';
+        document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+      },'image/png')
+    };
+    dialog.addEventListener('close',()=>{job++;paper.width=paper.height=1});
+    return {show}
+  })();
+
 
   let cardRevision=0;
   const card=$('postalArt'),choice=$('paperScene'),sentence=$('words');
@@ -12247,7 +12617,7 @@ function initFireworks(canvas) {
   const paging=document.querySelector('.pages');
   let transit=null,leafJob=0;
   function fadeNumber(el){
-    if(!el.animate||!el.offsetWidth)return;
+    if(!canMove()||!el.animate||!el.offsetWidth)return;
     el.animate([{opacity:.8,translate:'0 -.045em'},{opacity:1,translate:'0 0'}],{duration:265,easing:flow})
   }
   function stopTurning(){
@@ -12421,6 +12791,7 @@ function initFireworks(canvas) {
     ['抽一张约会签','心愿星图',()=>showDialog('ticket'),'抽签'],
     ['制作手机壁纸','明信片',()=>showDialog('postcard',true),'下载 分享'],
     ['名字与纪念日','设置',()=>showDialog('settings'),'昵称 日期 零点寄语'],
+    ['双人票根','零点站',()=>showDialog('rideProof'),'双人 邮戳 放映 纪念 列车 票根 下载'],
     ['保存纪念页','设置',()=>showDialog('save'),'下载 离线 导出'],
     ['重看落款','跨年夜',()=>$('showSign').click(),'开场 签名 动画']
   ];
@@ -13637,7 +14008,17 @@ function initFireworks(canvas) {
   }
   $('applyVerse').onclick=()=>commitInk(false);$('verseKeep').onclick=()=>commitInk(true);
   const slip=$('wSlip'),slipCanvas=$('wCard'),visitors=Array.from({length:4},(_,i)=>$('guestPlate'+i));
-  visitors.forEach((img,i)=>document.body.style.setProperty('--guest'+i,'url("'+plateURL(img.src)+'")'));
+  function callGuest(i){
+    const img=visitors[i];if(!img||img.dataset.called)return;
+    img.dataset.called='1';img.loading='eager';
+    document.body.style.setProperty('--guest'+i,'url("'+plateURL(img.src)+'")')
+  }
+  const visitSoon=new IntersectionObserver((records,watcher)=>{
+    for(const rec of records)if(rec.isIntersecting){
+      callGuest(Number(rec.target.dataset.guest));watcher.unobserve(rec.target)
+    }
+  },{rootMargin:'120px 0px'});
+  for(const el of document.querySelectorAll('.visitor[data-guest]'))visitSoon.observe(el);
   dragHandle(versePaper,'.wGrip');
   function guestImage(g,i,x,y,w){
     const img=visitors[i],a=img.naturalWidth,b=img.naturalHeight;
@@ -13809,6 +14190,7 @@ function initFireworks(canvas) {
     for(const key of ['wNext','wPrev'])$(key).disabled=rows.length<2;
     markSlip();$('wPrint').disabled=true;
     slipCanvas.getAnimations().forEach(a=>a.cancel());slipCanvas.style.transform='';
+    callGuest(stamp);
     try{await Promise.all([visitors[stamp].decode(),$('heroImg').decode(),readyForPrint(text+'星与希')])}
     catch{if(pin===proofSerial)$('wNote').textContent='插画暂时未载入，请重新打开。';return}
     if(pin!==proofSerial)return;
@@ -14336,6 +14718,7 @@ function initFireworks(canvas) {
     }
     function arrive(n){
       clearTimeout(timer);
+      if(n===1)callGuest(2);
       if(phoneUI.matches){
         for(const k of [1,2])spreads[k].style.willChange=n===1?'transform,translate':'';
       }
@@ -14910,6 +15293,7 @@ function initFireworks(canvas) {
       const text=phrase('clickLine'),pair=settings.nameA+'   &   '+settings.nameB;
       const note=(show?.wish||wishes.find(w=>w.id===midnightID))?.text||phrase('gatherEnd');
       try{
+        $('lastNegative').loading='eager';
         await Promise.all([readyForPrint(pair+text+note),$('lastNegative').decode()]);
         const photo=document.createElement('canvas');photo.width=1440;photo.height=2100;
         const c=photo.getContext('2d'),ink='#133b74',red='#a7412a';
