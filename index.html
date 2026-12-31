@@ -5332,6 +5332,16 @@ body dialog button.close{touch-action:manipulation}
  #midnight .departPrint,#midnight .silverToken,#midnight .threadSpark,#midnight #scarfLight,#inkPlate .paperLight,#inkGhost,#inkPlate .stencil{display:none!important}
 }
 
+#midnight.lastStop #skyReceipt.exposing i{animation:none}
+#midnight .threadSpark.winterDot{background:radial-gradient(closest-side,#ecf8ff,#97cfff75 46%,transparent)}
+#midnight .threadSpark.winterDot:before{background:#cbeaff}
+#midnight.lastStop #arrivalFrame .lastPic[role=button]{pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#arrivalFrame .lastPic[role=button]:focus-visible{outline:2px solid #ffd79b;outline-offset:6px}
+@media(prefers-reduced-motion:no-preference){
+ #arrivalFrame .lastPic[role=button]{transition:scale .24s ease-out,rotate .32s ease-out}
+ #arrivalFrame .lastPic[role=button]:active{scale:.977;rotate:1.24deg;transition-duration:.11s}
+}
+
 </style>
 </head>
 <body>
@@ -9647,7 +9657,7 @@ function initFireworks(canvas) {
   $('night').classList.toggle('resting',!motionOn);
   for(const [el,delay] of [[cats,4200],[dogs,7100]]){
     const blink=()=>{
-      if(!document.hidden&&motionOn&&!ceremony&&$('night').getBoundingClientRect().bottom>0&&!document.querySelector('dialog[open]'))startTouch(el===dogs?1:0);
+      if(!document.hidden&&motionOn&&!ceremony&&!threadJob&&!stage.classList.contains('unsealing')&&$('night').getBoundingClientRect().bottom>0&&!document.querySelector('dialog[open]'))startTouch(el===dogs?1:0);
       setTimeout(blink,5600+Math.random()*5700)
     };setTimeout(blink,delay)
   }
@@ -9734,7 +9744,11 @@ function initFireworks(canvas) {
 
       reveal(pair?'together':(n?'dog':'cat'));
       recent=-1;streak=0;
-    }else{companionMoment(n,true);say(n)}
+    }else{
+      companionMoment(n,true);
+      if(lastFriend===1-n&&t-lastVisit<3100){lastFriend=-1;passLight(n===0)}
+      say(n)
+    }
   }
 
   cats.onclick=()=>pet(0);dogs.onclick=()=>pet(1);
@@ -10111,8 +10125,13 @@ function initFireworks(canvas) {
   }
 
 
-  function paintDial(g,p,t){
-    g.clearRect(0,0,840,840);g.save();g.translate(420,420);g.scale(3.5,3.5);
+  // Cache the engraved face separately from moving hands and stamps.
+  let dialBase;
+  function dialStill(size){
+    if(dialBase?.width===size)return dialBase;
+    const board=document.createElement('canvas');board.width=board.height=size;
+    const g=board.getContext('2d');
+    g.translate(size/2,size/2);g.scale(size/240,size/240);
     const ring=(r,color,width,start=0,end=tau)=>{
       g.beginPath();g.arc(0,0,r,start,end);g.strokeStyle=color;g.lineWidth=width;g.stroke()
     };
@@ -10127,6 +10146,15 @@ function initFireworks(canvas) {
       g.beginPath();g.moveTo(0,-(m?103:101));g.lineTo(0,-(m?95:98));
       g.lineWidth=m?1:.53;g.strokeStyle=m?'#ffdd98':'#f7dfab9d';g.stroke();g.restore()
     }
+    return dialBase=board
+  }
+  function paintDial(g,p,t){
+    const size=g.canvas.width;
+    g.clearRect(0,0,size,size);g.drawImage(dialStill(size),0,0);
+    g.save();g.translate(size/2,size/2);g.scale(size/240,size/240);
+    const ring=(r,color,width,start=0,end=tau)=>{
+      g.beginPath();g.arc(0,0,r,start,end);g.strokeStyle=color;g.lineWidth=width;g.stroke()
+    };
     for(let i=0;i<10;i++){
       const a=tau*i/10-Math.PI/2,x=Math.cos(a)*112,y=Math.sin(a)*112;
       northStar(g,x,y,i===0?6:3.4,'#ffdf9e',i/10<=p?1:.55)
@@ -10209,10 +10237,26 @@ function initFireworks(canvas) {
   $('eveSound').onclick=()=>{$('btnSound').click();syncSound()};
   function fitStage(){
     if(!ceremony)return;
-    const e=ceremony;e.stitch=null;e.flint=null;e.w=sky.clientWidth;e.h=sky.clientHeight;
+    const e=ceremony,w0=e.w,h0=e.h;
+    e.stitch=null;e.flint=null;e.w=sky.clientWidth;e.h=sky.clientHeight;
+    if(e.arrived&&(Math.abs(w0-e.w)>15||Math.abs(h0-e.h)>45)){
+      starThread.clean();
+      $('arrivalInk').getAnimations().forEach(a=>a.cancel())
+    }
     e.mobile=compactSky.matches&&!(e.w>e.h&&e.h<=540);
     const d=Math.min(devicePixelRatio||1,e.lean?1.35:2,Math.sqrt(2900000/Math.max(1,e.w*e.h)));
-    sky.width=Math.round(e.w*d);sky.height=Math.round(e.h*d);
+    const w=Math.round(e.w*d),h=Math.round(e.h*d);
+    if(sky.width!==w)sky.width=w;
+    if(sky.height!==h)sky.height=h;
+    if(!face.hidden&&face.clientWidth){
+      const size=Math.min(840,Math.max(360,Math.ceil(face.clientWidth*Math.max(1.5,d))));
+      if(dialCtx.canvas.width!==size)dialCtx.canvas.width=dialCtx.canvas.height=size
+    }
+    const scale=e.mobile?Math.max(14,Math.min(40,Math.ceil(Math.min(.89*e.w,.42*e.h)*Math.max(1.6,d)/33))):40;
+    if(yearCanvas.width!==33*scale){
+      yearCanvas.width=33*scale;yearCanvas.height=10*scale;
+      yc.setTransform(scale/40,0,0,scale/40,0,0)
+    }
     sceneCtx.setTransform(d,0,0,d,0,0);e.dirty=true
   }
   new ResizeObserver(()=>{
@@ -10277,6 +10321,12 @@ function initFireworks(canvas) {
       tools.hidden=false;$('again').hidden=!e.demo;
       if(e.moves){carry(yearCanvas,was);carry(names,prior);rise(goldYear.querySelector('h2'),680,7,135);rise(tools,815,8,510)}
     }
+    // Give the last light room to open before exposing the photograph.
+    const left=e.until-t-4.8;
+    if(!e.preprint&&e.moves&&e.motif>=0&&left<.68&&left>.04){
+      e.preprint=$('timeStage').animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -5px'}],
+        {duration:left*1000,fill:'forwards',easing:'cubic-bezier(.4,0,.55,1)'})
+    }
     passage.arrive(e,t);
     if(t>e.until-.91&&!e.demo&&!e.suspended&&e.scroll<=innerHeight*.45&&e.moves&&!curtain.classList.contains('finish')){
       curtain.classList.add('finish');
@@ -10303,6 +10353,9 @@ function initFireworks(canvas) {
     if(t>=e.until||t< -10.5){if(e.demo||e.suspended||e.scroll>innerHeight*.45)foldNight();else returnToNight();return}
     const refresh=e.dirty||e.previous!==Math.max(0,Math.ceil(-t));
     updateMoment(e,t);
+    // Let CSS develop the print without repainting the still sky behind it.
+    if(e.arrived&&e.settled&&!refresh&&!e.tapsAt?.some(v=>t-v<1.72)&&!(t-e.lastTap<4))return;
+    if(e.arrived)e.settled=true;
     if((e.moves||refresh)&&e.w>0){
       const g=sceneCtx;
       g.clearRect(0,0,e.w,e.h);
@@ -10315,7 +10368,8 @@ function initFireworks(canvas) {
         writeInk(g,e.w*(m?.5:.716),e.h*(m?.511:.175),e.w*(m?.53:.235),e.h*(m?.139:.226),e.moves?t-2.15:2.65)
       }
       if(t<0)paintDial(dialCtx,e.moves?ease01((t+10)/10):1-e.previous/10,String(e.year-1));
-      else if(t<6.99||refresh||!e.yearDrawn){
+      else if(refresh||!e.yearDrawn||t<6.99&&t-e.yearPaint>=(e.lean?.062:.031)){
+        e.yearPaint=t;
         writeYear(yc,e.moves?t:2.1);e.yearDrawn=t>=1.1||!e.moves
       }
       e.dirty=false;
@@ -10394,6 +10448,9 @@ function initFireworks(canvas) {
       curtain.tabIndex=-1;curtain.style.outline='none';curtain.focus({preventScroll:true})
     }else $('endPreview').focus({preventScroll:true});
     nightPass.lightRoute(e);gild(year);fitStage();syncShow();
+    // Give the photo and its short line a head start, even on a slow connection.
+    $('lastNegative').decode().catch(()=>{});
+    readyForPrint(phrase('clickLine')+(e.wish?.text||phrase('gatherEnd')));
     if(ceremony===e){
       e.anim=requestAnimationFrame(loop);
       if(!handover&&e.moves&&(!demo||fromClock)&&!rootNode.classList.contains('sceneDissolve')&&moment(e)<-8.9){
@@ -10442,7 +10499,7 @@ function initFireworks(canvas) {
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ceremony&&!ceremony.holding)foldNight()});
   curtain.addEventListener('pointerdown',event=>{
-    const e=ceremony;if(!e||event.target.closest('button')||!e.moves)return;
+    const e=ceremony;if(!e||event.target.closest('button,.lastPic')||!e.moves)return;
     const t=moment(e);
     if(starThread.touch(e,t,event))return;
     if(t<.9||t>e.until-1.6||t-(e.lastTap??-1)<.42)return;
@@ -10744,10 +10801,14 @@ function initFireworks(canvas) {
         svg.setAttribute('viewBox',[(780-ratio)/2,0,ratio,185].join(' '));travel()
       }).observe(svg);
     }
+    let lastLane='';
     function travel(){
       if(!vehicle||!shots.length)return;
       const lane=shots[0]?.roll;
       const distance=lane==null?journey:(lane+journey)/Math.max(1,sleeve.total());
+      const key=ratio+':'+distance.toFixed(6);
+      if(key===lastLane)return;
+      lastLane=key;
       const v=distance*4.84,scale=Math.min(1.05,(ratio||780)/670),x=390+Math.min(230,(ratio||780)*.13)*(2*distance-1)-200*scale;
       reelLayers.forEach((layer,i)=>{if(layer)layer.style.transform='translate3d('+(-100*filmRate[i]*v/((ratio||780)+filmRate[i]*4.84)).toFixed(5)+'%,0,0)'});
       vehicle.setAttribute('transform','translate('+x.toFixed(2)+' '+(148-scale*106).toFixed(1)+') scale('+scale+')');
@@ -11085,7 +11146,14 @@ function initFireworks(canvas) {
       const ns='http://www.w3.org/2000/svg',group=document.createElementNS(ns,'g');
       group.setAttribute('transform','translate('+x+' 19)');
       group.setAttribute('class','filmHello');
-      group.innerHTML='<g opacity="0" fill="none" stroke-linecap="round" stroke-width="3" stroke="#ffedbe"><path d="M-7 -3l-5 -6M0 -6v-9M7 -4l5 -7"/></g>';
+      // Window replies: the headphone cat, scarf pair, and the cat with a book.
+      const signs={
+        40:'M-4 0v-11l10-2V-2M-4 0a3 2 0 1 1-6 0a3 2 0 1 1 6 0M6-2a3 2 0 1 1-6 0a3 2 0 1 1 6 0',
+        116:'M0 2Q-12-7-6-10Q-3-12 0-8Q4-13 7-9Q10-6 0 2Z',
+        190:'M0-14Q1-6 8-6Q1-5 0 3Q-1-5-8-6Q-1-6 0-14Z',
+        287:'M-9-8L8-13L3 1L-1-4L-9-8ZM-1-4L8-13'
+      };
+      group.innerHTML='<g opacity="0" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3" stroke="#ffedbe"><path d="'+signs[x]+'"/></g>';
       vehicle.append(group);
       const hi=group.firstChild.animate([{opacity:0,transform:'translateY(5px) scale(.62)'},{opacity:.93,transform:'scale(1)',offset:.38},{opacity:0,transform:'translate('+dir*3+'px,-5px) scale(.93)'}],{duration:660,delay,fill:'both'});
       hi.onfinish=()=>group.remove()
@@ -11178,8 +11246,23 @@ function initFireworks(canvas) {
             {opacity:1,transform:'translate3d('+dir*4+'%,0,0) rotateY('+(-dir*4)+'deg) scale(.987)',offset:.57},
             {opacity:1,transform:'none'}
           ],{duration:lifted?574:622,delay:lifted?0:125,fill:'backwards',easing:'cubic-bezier(.23,.59,.19,1)'});
-          greet(dir>0?(s.leaf?190:116):40,300,dir);
-          greet(dir>0?(s.leaf?287:40):116,700,dir)
+          const left=(dir>0?s:before)?.leaf;
+          const [a,b]=left?[190,287]:[116,40];
+          const start=dir>0?a:b,finish=dir>0?b:a;
+          greet(start,245,dir);
+          greet(finish,726,dir);
+          if(vehicle&&!quiet()){
+            const line=document.createElementNS('http://www.w3.org/2000/svg','g');
+            line.setAttribute('class','filmHello');
+            line.innerHTML='<circle r="6" fill="#ffdc8c" opacity=".25"/><circle r="2.6" fill="#fff4d8"/>';
+            vehicle.append(line);
+            const arc=Array.from({length:13},(_,j)=>{
+              const p=j/12;
+              return {opacity:Math.sin(p*Math.PI),transform:'translate('+(start+(finish-start)*p)+'px,'+(17-11*Math.sin(Math.PI*p))+'px)'}
+            });
+            const travel=line.animate(arc,{delay:425,duration:520,fill:'both',easing:'ease-in-out'});
+            travel.onfinish=travel.oncancel=()=>line.remove()
+          }
         }else if(dissolve){
           node.animate([{opacity:0,transform:'translate3d('+dir*15+'%,1%,0) rotate('+dir*2+'deg) scale(.98)'},{opacity:1,offset:.62},{opacity:1,transform:'none'}],{duration:520,easing:settle})
         }else node.animate([{opacity:0,transform:'translate3d('+shift+'%,9px,0) rotate('+tilt+'deg) scale(.963)'},{opacity:1,transform:'none'}],{duration:eased,delay:carry?205:0,easing:settle,fill:'backwards'});
@@ -11200,10 +11283,16 @@ function initFireworks(canvas) {
       const prime=()=>{
         if(hold!==stamp||!box.open||drag)return;
         warmFrames=[shots[at+1],shots[at-1]].filter(frame=>frame?.url).map(frame=>{
+          const ready=warmFrames.find(i=>i.getAttribute('src')===frame.url&&i.naturalWidth);
+          if(ready)return ready;
           const img=new Image();img.fetchPriority='low';img.decoding='async';img.src=frame.url;img.decode().catch(()=>{});return img
         })
       };
-      if(!drag&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType||''))prime()
+      if(!drag&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType||'')){
+        // A fast scrub can pass through several sheets before the next paint.
+        if(moving&&'requestIdleCallback' in window)requestIdleCallback(prime,{timeout:180});
+        else requestAnimationFrame(prime)
+      }
     }
     function clock(){
       if(!shots.length)return;
@@ -11657,15 +11746,37 @@ function initFireworks(canvas) {
     }
     function land(e,seal){
       const {x,y,size}=e.fallFrom,rect=seal.getBoundingClientRect(),base=curtain.getBoundingClientRect();
-      const [tx,ty]=center(rect);
-      caption.animate([{opacity:0},{opacity:1}],{delay:560,duration:295,fill:'backwards',easing:'ease-out'});
-      transfer(e.motif,[x,y],[tx-base.left,ty-base.top],seal.offsetWidth,size*1.27);
-      seal.animate([{opacity:0,transform:'scale(.95)'},{opacity:1,transform:'scale(1.04)',offset:.57},{opacity:1,transform:'none'}],{delay:770,duration:225,fill:'backwards'});
+const [tx,ty]=center(rect),sealWidth=seal.offsetWidth,strip=$('skyReceipt');
+      const marks=[...strip.querySelectorAll('i.echoed,i.unseen')];
+      strip.classList.toggle('exposing',marks.length>0);
+      const dest=marks.map(mark=>center(mark.getBoundingClientRect()));
       const mat=$('arrivalFrame').querySelector('.lastPic');
+      caption.animate([{opacity:0},{opacity:1}],{delay:811,duration:345,fill:'backwards',easing:'ease-out'});
+      transfer(e.motif,[x,y],[tx-base.left,ty-base.top],sealWidth,size*1.27);
+      seal.animate([{opacity:0,transform:'scale(.95)'},{opacity:1,transform:'scale(1.04)',offset:.57},{opacity:1,transform:'none'}],{delay:770,duration:225,fill:'backwards'});
       mat.animate([{translate:'0px 0px'},{translate:'0px 1.7px',offset:.34},{translate:'0px 0px'}],{delay:789,duration:320});
-      const row=$('skyReceipt').querySelector('.favourite');
-      if(row)row.animate([{opacity:0},{opacity:1,transform:'rotate(8deg) scale(1.19)',offset:.62},{opacity:1,transform:'none'}],{delay:1040,duration:420,fill:'backwards'})
+      // Each point keeps its stop number. Unwind the circle into the margin of the print.
+      marks.forEach((mark,i)=>{
+        const angle=(i*.2-.5)*Math.PI,rad=e.fallFrom.ring;
+        const from=[x+Math.cos(angle)*rad,y+Math.sin(angle)*rad];
+        const to=[dest[i][0]-base.left,dest[i][1]-base.top];
+        const mid=[from[0]+Math.cos(angle)*rad*.62,from[1]+Math.sin(angle)*rad*.36];
+        const end=[to[0]+(i-4.5)*rad*.14,to[1]+Math.min(76,Math.abs(from[1]-to[1])*.51)];
+        const key=i===e.motif,warm=key||e.warm.has(5+i);
+        const spark=document.createElement('b');
+        spark.className='threadSpark'+(warm?'':' winterDot');
+        spark.setAttribute('aria-hidden','true');curtain.append(spark);
+        const ms=key?1250:833+i*36;
+        fade(spark,trace(8,from,mid,end,to,[
+          [0,0,key?1.5:.86,0,.82],[.18,.085,key?1.34:.81,11,.95],
+          [.4,.33,1.05,27,.9],[.62,.7,.82,58,.92],[.78,.917,.8,79,.94],
+          [.9,1,1.32,90,.92],[1,1,.44,97,0]
+        ]),ms);
+        mark.animate([{opacity:0,transform:'scale(.76)'},{opacity:1,transform:'scale('+(key?1.18:1.05)+')',offset:.44},{opacity:1,transform:'none'}],
+          {delay:ms*.87,duration:key?365:248,easing:'ease-out',fill:'backwards'})
+      })
     }
+
     function measure(e){
       const rect=$('heroImg').getBoundingClientRect(),stageRect=curtain.getBoundingClientRect();
       const X=rect.left-stageRect.left,Y=rect.top-stageRect.top,A=rect.width/1672,B=rect.height/941;
@@ -11684,11 +11795,14 @@ function initFireworks(canvas) {
       const k=areas.findIndex(([u,v,w,h])=>((x-u)/w)**2+((y-v)/h)**2<1);
       if(k<0)return false;
       if(!e.tapsAt)e.tapsAt=[-100,-100];
-      if(t-e.tapsAt[k%2]>.65)e.tapsAt[k%2]=t;
+      if(t-e.tapsAt[k%2]>.68){
+        (e.fromPerson??=[])[k%2]=k>=2;
+        e.tapsAt[k%2]=t
+      }
       return true
     }
-    function clear(){
-      layer.hidden=true;layer.width=layer.height=1;
+    function clear(dispose=false){
+      layer.hidden=true;if(dispose)layer.width=layer.height=1;
       setLid(0,0);setLid(1,0)
     }
     function midnightSpark(e,t){
@@ -11714,7 +11828,7 @@ function initFireworks(canvas) {
     }
     function weave(e,t){
       const age=t-e.until+6.38, taps=e.tapsAt;
-      const manual=taps?.some(s=>t-s<1.4);
+      const manual=(age< -3.25||e.arrived)&&taps?.some(s=>t-s<1.62);
       const launch=t>=-1&&t<.18;
       if(!e.moves||e.motif<0||!canMove()||!manual&&!launch&&(age< -3.25||age>.28)){
         if(!layer.hidden)clear();return
@@ -11723,9 +11837,9 @@ function initFireworks(canvas) {
       const p=e.stitch,{yarn,scale,target}=p;
       const d=Math.min(devicePixelRatio||1,e.lean?1:1.65,Math.sqrt(1580000/(e.w*e.h)));
       const w=Math.ceil(e.w*d),h=Math.ceil(e.h*d);
-      if(layer.hidden||layer.width!==w||layer.height!==h){
-        layer.width=w;layer.height=h;layer.hidden=false;pen.setTransform(d,0,0,d,0,0);
-      }
+      if(layer.hidden)layer.hidden=false;
+      if(layer.width!==w||layer.height!==h){layer.width=w;layer.height=h}
+      pen.setTransform(d,0,0,d,0,0);
       pen.clearRect(0,0,e.w,e.h);
       if(launch)midnightSpark(e,t);
       function light([x,y],a,col,r){
@@ -11734,7 +11848,9 @@ function initFireworks(canvas) {
         northStar(pen,x,y,r*scale,cream,a)
       }
       for(let side=0;side<2;side++){
-        const time=manual?t-taps[side]:age+3.18-side*.17;
+        const elapsed=manual?t-taps[side]:age+3.18-side*.17;
+        const reply=manual&&e.fromPerson?.[side];
+        const time=reply?1.53-elapsed:elapsed;
         const tint=side?3:0,hand=p.hands[side],edge=yarn[side?10:0];
         const blink=smooth((time-.08)/.107)*(1-smooth((time-.24)/.2));
         if(blink>0||e.lids?.[side]){setLid(side,blink);(e.lids??=[])[side]=blink}
@@ -11744,7 +11860,7 @@ function initFireworks(canvas) {
         if(time<1.02){
           const tip=p.loc(side?1590:742,side?730:757),high=p.loc(side?1511:817,609);
           for(let k=0;k<8;k++){
-            const f=smooth((time-.175-.018*k)/.72);
+            const f=smooth((time-.175+(reply?1:-1)*.018*k)/.72);
             light(curve(hand,tip,high,edge,f),beam*(1-k/8),tint,k?2:5)
           }
         }
@@ -11753,7 +11869,8 @@ function initFireworks(canvas) {
           const u=time-(manual?.43:.68)-i*(manual?.088:.127);
           light(yarn[side?10-i:i],smooth(u/.18)*(1-smooth((u-.19)/.45)),tint,6.5)
         }
-        const blush=smooth((time-.47)/.33)*(1-smooth((time-.94)/.45));
+        const warmth=reply?elapsed+.38:time;
+        const blush=smooth((warmth-.47)/.33)*(1-smooth((warmth-.94)/.45));
         if(blush>0)for(let j=0;j<2;j++){
           const [x,y]=p.cheeks[2*side+j];
           sparkDot(pen,x,y,14*scale,5,.44*blush)
@@ -11774,7 +11891,10 @@ function initFireworks(canvas) {
       pen.globalAlpha=1
     }
     function clean(){
-      clear();curtain.querySelectorAll('.silverToken,.threadSpark,.departPrint').forEach(el=>el.remove());
+      const strip=$('skyReceipt');
+      if($('arrivalFrame').hidden)strip.classList.remove('exposing');
+      strip.getAnimations({subtree:true}).forEach(a=>a.cancel());
+      clear(true);curtain.querySelectorAll('.silverToken,.threadSpark,.departPrint').forEach(el=>el.remove());
       const mat=$('arrivalFrame').querySelector('.lastPic');
       mat.getAnimations().forEach(a=>a.cancel())
     }
@@ -12017,6 +12137,19 @@ function initFireworks(canvas) {
         else{e.dirty=true;e.anim=requestAnimationFrame(loop)}
       }
     });
+    const portrait=$('arrivalFrame').querySelector('.lastPic');
+    portrait.setAttribute('role','button');
+    portrait.setAttribute('aria-label','从新年合照打开双人票根');
+    portrait.setAttribute('aria-haspopup','dialog');
+    portrait.onclick=()=>{
+      if(!$('arrivalTicket').hidden)$('arrivalTicket').click();
+    };
+    portrait.onkeydown=event=>{
+      if(event.key==='Enter'||event.key===' '){
+        event.preventDefault();
+        if(!event.repeat)portrait.click()
+      }
+    };
     $('arrivalTicket').onclick=()=>{
       const e=ceremony;if(!e?.arrived||e.ending||e.holding)return;
       e.holding=true;cancelAnimationFrame(e.anim);
@@ -12595,10 +12728,21 @@ function initFireworks(canvas) {
       animations.forEach(a=>a.cancel());stage.classList.remove('unsealing');schedulePets();resetVerseClock();
       try{sessionStorage.setItem('snowBook:'+location.pathname,'1')}catch{}
     };
-    finishIntro=done;end.onfinish=done;
+    finishIntro=done;
+    end.onfinish=()=>{
+      if(ended)return;
+      done();
+      if(!document.hidden&&!ceremony&&canMove()&&!stage.matches('.theater,.last'))passLight(false,true)
+    };
     reducePets.addEventListener?.('change',done,{signal:ctrl.signal});
     const guard=setTimeout(done,6000);ctrl.signal.addEventListener('abort',()=>clearTimeout(guard));
-    for(const name of ['pointerdown','keydown','wheel','resize','touchstart','pagehide','scroll','hashchange','popstate'])
+    // A new mobile viewport can dispatch resize at first paint, before the address bar settles.
+    const viewHeight=innerHeight,top=scrollY;
+    window.addEventListener('resize',()=>{
+      if(Math.abs(innerWidth-W)>8||Math.abs(innerHeight-viewHeight)>Math.max(94,viewHeight*.16))done()
+    },{passive:true,signal:ctrl.signal});
+    window.addEventListener('scroll',()=>{if(Math.abs(scrollY-top)>3)done()},{passive:true,signal:ctrl.signal});
+    for(const name of ['pointerdown','keydown','wheel','touchstart','pagehide','hashchange','popstate'])
       window.addEventListener(name,done,{capture:true,passive:true,signal:ctrl.signal});
     document.addEventListener('visibilitychange',done,{signal:ctrl.signal})
   }
@@ -13437,7 +13581,7 @@ function initFireworks(canvas) {
       if(!phoneUI.matches||!e.isPrimary||e.button!==0||!e.target.closest(selector)||hiding.has(d))return;
       const base=rebound?.playState==='running'?new DOMMatrix(getComputedStyle(d).transform).m42:0;
       rebound?.cancel();
-      start={y:e.clientY-base,id:e.pointerId,t:e.timeStamp,v:0,last:e.clientY};dy=base;
+      start={y:e.clientY-base,id:e.pointerId,t:e.timeStamp,v:0,last:e.clientY,height:Math.max(1,d.offsetHeight)};dy=base;
       d.setPointerCapture(e.pointerId)
     });
     d.addEventListener('pointermove',e=>{
@@ -13451,14 +13595,14 @@ function initFireworks(canvas) {
       if(Math.abs(dy)>2)d.classList.add('inHand');
       if(canMove()){
         d.style.transform='translate3d(0,'+dy+'px,0)';
-        d.style.setProperty('--shadeStrength',1-Math.min(.86,Math.max(0,dy)/d.offsetHeight))
+        d.style.setProperty('--shadeStrength',1-Math.min(.86,Math.max(0,dy)/start.height))
       }
     });
     const stop=e=>{
       if(e.pointerId!==start?.id)return;
-      const v=e.timeStamp-start.t>100?0:start.v,was=dy;
+      const v=e.timeStamp-start.t>100?0:start.v,was=dy,height=start.height;
       start=null;dy=0;d.style.removeProperty('transform');d.style.removeProperty('--shadeStrength');
-      if(e.type==='pointerup'&&d.open&&v>-.2&&(was>Math.min(124,d.offsetHeight*.21)||v>.58&&was>31)){
+      if(e.type==='pointerup'&&d.open&&v>-.2&&(was>Math.min(124,height*.21)||v>.58&&was>31)){
         foldPane(d,canMove()?was:0);return
       }
       if(was&&canMove()&&d.open)rebound=d.animate([{transform:'translateY('+was+'px)'},{transform:'translateY(0)'}],{duration:295,easing:'cubic-bezier(.17,.8,.25,1)'})
@@ -13984,7 +14128,7 @@ function initFireworks(canvas) {
   function stopMoments(){stopMoment(0);stopMoment(1);endThread();lastFriend=-1}
   // The dots are the actual embroidered stars on the scarf, in the coordinates of the printed frontispiece.
   const embroidery=[[852,629],[904,645],[965,642],[1027,616],[1096,587],[1151,583],[1216,608],[1284,590],[1348,572],[1407,572],[1464,590]];
-  function passLight(reverse){
+  function passLight(reverse,quiet=false){
     endThread();
     if(!canMove())return;
     const stops=reverse?[...embroidery].reverse():embroidery;
@@ -13997,10 +14141,16 @@ function initFireworks(canvas) {
       '<g><circle r="25" fill="url(#yarnLight)"/><circle r="6" fill="#fffce2"/></g>';
     const [,thread,...lights]=group.children,needle=lights.pop(),start=performance.now();
     const job=threadJob={group};gestureArt.append(group);
+    if(quiet)group.style.opacity='.67';
+    if(!gestureState[+reverse])blinkCat(+reverse);
     function trace(t){
       const elapsed=t-start;
       if(!canMove()||ceremony||document.hidden||stage.matches('.theater,.unsealing')||elapsed>2490){endThread();return}
       const u=smooth((elapsed-115)/1460)*10,k=Math.min(9,Math.floor(u)),f=u-k;
+      if(!job.answered&&u>9.24){
+        job.answered=true;
+        if(!gestureState[+!reverse])blinkCat(+!reverse)
+      }
       const [a,b]=stops[k],[c,d]=stops[k+1];
       needle.setAttribute('transform','translate('+(a+(c-a)*f)+' '+(b+(d-b)*f-4*Math.sin(f*Math.PI))+')');
       needle.style.opacity=smooth(elapsed/230)*(1-smooth((elapsed-1420)/350));
@@ -14074,8 +14224,8 @@ function initFireworks(canvas) {
   }
   function humanTap(n){
     if(ceremony||stage.classList.contains('theater'))return;
+    const t=performance.now(),together=(lastFriend===1-n&&t-lastVisit<4200)||(recent===1-n&&t-prior<3100);
     hush();clearMagic();recent=-1;streak=0;
-    const t=performance.now(),together=lastFriend===1-n&&t-lastVisit<4200;
     lastFriend=together?-1:n;lastVisit=t;
     companionMoment(n,false);
     if(together){
@@ -15394,7 +15544,7 @@ function initFireworks(canvas) {
       if(e.arrived||a<0||a>1.79)return;
       const m=e.mobile,w=e.w,h=e.h;
       const x=w*(m?.5:.716),y=h*(m?.53:.186),size=m?Math.min(.253*w,.131*h):Math.min(.149*h,.108*w);
-      e.fallFrom={x,y,size};
+      e.fallFrom={x,y,size,ring:size*.53};
       g.save();g.translate(x,y);g.globalCompositeOperation='lighter';g.lineCap='round';g.lineJoin='round';
       const hot='#ffdc91',white='#fff5d8',cold='#abdcff',route=e.warm,points=dust[5+n];
 
@@ -15418,10 +15568,11 @@ function initFireworks(canvas) {
       }
       // Ten lights retain the colours of the ten stops, in clock order.
       for(let i=0;i<e.stubs.length;i++){
-        const theta=(i*.2-.5)*Math.PI,d=radius*.63*(1-end*.22),u=d*Math.cos(theta),v=d*Math.sin(theta);
+        const theta=(i*.2-.5)*Math.PI,d=radius*(.63-.10*smooth((a-1.03)/.53)),u=d*Math.cos(theta),v=d*Math.sin(theta);
         const warm=route.has(5+i)||i===n;
-        sparkDot(g,u,v,size*(i===n?.138:.068),warm?0:3,brightness*.8);
-        northStar(g,u,v,size*(i===n?.062:.028),warm?hot:cold,brightness)
+        const glow=open*(1-end*.22);
+        sparkDot(g,u,v,size*(i===n?.138:.076),warm?0:3,glow*.8);
+        northStar(g,u,v,size*(i===n?.062:.032),warm?hot:cold,glow)
       }
       const z=size*(.015+.625*open)/24;
       g.scale(z,z);
@@ -15865,6 +16016,8 @@ function initFireworks(canvas) {
       const button=show?$('remember'):$('keepPass');
       if(button.disabled)return;
       button.disabled=true;
+      const label=show?button.querySelector('span'):null;
+      if(label){button.setAttribute('aria-busy','true');label.textContent='显影中…'}
       const now=new Date(),year=show?.year||(now.getFullYear()+(newDay()?0:1));
       const text=phrase('clickLine'),pair=settings.nameA+'   &   '+settings.nameB;
       const note=(show?.wish||wishes.find(w=>w.id===midnightID))?.text||phrase('gatherEnd');
@@ -15893,11 +16046,18 @@ function initFireworks(canvas) {
         const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='星与希·'+year+'·窗边合照.png';
         document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
       }catch{toast('合照未能保存，请再试一次。')}
-      finally{button.disabled=false}
+      finally{
+        button.disabled=false;
+        if(label){
+          button.removeAttribute('aria-busy');
+          if(label.textContent==='显影中…')label.textContent='保存合照'
+        }
+      }
     }
     $('keepPass').onclick=()=>print();
     function reset(e){
       if(e?.arrived&&e.focus===$('lastTrain')&&pass.getAttribute('aria-pressed')==='false')flip();
+      e?.preprint?.cancel();
       final.hidden=true;
       $('arrivalTicket').hidden=true;
       starThread.clean();
@@ -15907,8 +16067,16 @@ function initFireworks(canvas) {
     }
     function arrive(e,t){
       if(!e.sent||e.arrived||t<e.until-4.8)return;
-      e.arrived=true;
+      e.arrived=true;e.preprint?.cancel();
       $('arrivalTicket').hidden=e.motif<0;
+      const pic=final.querySelector('.lastPic');
+      if(e.motif<0){
+        for(const name of ['role','tabindex','aria-label','aria-haspopup'])pic.removeAttribute(name)
+      }else{
+        pic.tabIndex=0;pic.setAttribute('role','button');
+        pic.setAttribute('aria-label','从新年合照打开双人票根');
+        pic.setAttribute('aria-haspopup','dialog')
+      }
       const old=tools.getBoundingClientRect();
       final.hidden=false;
       stamp.textContent=e.year+' . 01 . 01   /   00:00';
@@ -15918,7 +16086,7 @@ function initFireworks(canvas) {
       eveText(phrase('clickLine'),18,320);
       if(!e.moves||!canMove())return;
       if(e.fallFrom){
-        tools.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:375,delay:414,fill:'backwards',easing:'ease-out'})
+        tools.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:375,delay:945,fill:'backwards',easing:'ease-out'})
       }else carry(tools,old);
       const seal=$('arrivalInk');
       if(e.fallFrom&&!seal.hidden&&t<e.until-4.41)starThread.land(e,seal);
